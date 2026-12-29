@@ -1,22 +1,25 @@
 {
   "btc": {
-    "checked": 1798532607,
+    "checked": 1798541176,
     "count": 0,
     "height": 0,
+    "publicCodes": [],
     "units": "0",
     "usd": "0.00000000"
   },
   "eth": {
-    "checked": 1798532607,
+    "checked": 1798541177,
     "count": 0,
     "height": 0,
+    "publicCodes": [],
     "units": "0",
     "usd": "0.00000000"
   },
   "sol": {
-    "checked": 1798532607,
+    "checked": 1798541177,
     "count": 0,
     "height": 0,
+    "publicCodes": [],
     "units": "0",
     "usd": "0.00000000"
   }
