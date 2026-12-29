@@ -119,6 +119,23 @@ nickname.oninput=()=>{
   nickname.setCustomValidity('')
   byId('consent').checked=false
 }
+// Avoid showing a stale QR while a different currency image downloads.
+function setQR(src,description){
+  const img=byId('qr'), status=byId('qr-status')
+  if(img.getAttribute('src')===src&&img.complete&&img.naturalWidth)return
+  img.hidden=true
+  status.hidden=false
+  status.textContent='Loading QR code…'
+  const ready=()=>{
+    if(img.getAttribute('src')!==src||!img.complete)return
+    if(img.naturalWidth){img.hidden=false;status.hidden=true}
+    else status.textContent='QR unavailable. Copy the address below.'
+  }
+  img.onload=img.onerror=ready
+  img.alt=description
+  img.src=src
+  ready()
+}
 function memoImage(uri){
   const grid=qrcode(0,'M')
   grid.addData(uri,'Byte')
@@ -150,8 +167,7 @@ nameForm.onsubmit=e=>{
   byId('include-code').textContent=codeHelp[code]
   if(code==='sol'){
     try{
-      byId('qr').src=memoImage('solana:'+wallets.sol[1]+'?memo='+tag)
-      byId('qr').alt='Solana Pay QR with your public name code'
+      setQR(memoImage('solana:'+wallets.sol[1]+'?memo='+tag),'Solana Pay QR with your public name code')
     }catch{
       byId('include-code').textContent='The QR contains only the address. Enter this exact code in your public memo before sending.'
     }
@@ -171,8 +187,7 @@ function select(code){
   const [name,address]=wallets[code]
   byId('network').textContent=name+(code==='eth'?'':' network')
   byId('address').textContent=address
-  byId('qr').src=code+'.png'
-  byId('qr').alt=name+' address QR code'
+  setQR(code+'.png',name+' address QR code')
   byId('copy').textContent='Copy '+code.toUpperCase()+' address'
   document.querySelectorAll('[data-coin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coin===code)))
 }
