@@ -145,7 +145,7 @@ th:first-child,td:first-child{text-align:left}
   max-width:57rem;margin:0 auto;background:#fffefa;color:#1b3058;
   padding:clamp(30px,4vw,55px);border:1px solid #d6c9b0;border-radius:4px;
   box-shadow:0 2px 3px #90673512,2px 5px 0 -1px #fffbee,2px 5px 0 #d9cdb6,0 13px 22px -12px #82562947;
-  display:grid;grid-template-columns:30% 1fr;grid-template-areas:'photo heading' 'photo methods' 'photo share';
+  display:grid;grid-template-columns:30% 1fr;grid-template-areas:'photo heading' 'photo methods' 'photo share' 'provider provider';
   align-items:center;column-gap:clamp(30px,4.7vw,68px)
 }
 .fund-photo{grid-area:photo;position:relative;background:white;padding:5% 5% 13%;box-shadow:0 2px 9px #43341e35;transform:rotate(-5deg)}
@@ -164,15 +164,18 @@ button.way:hover{background:#edf4fb;box-shadow:none;transform:none}
 .ways p:last-child{margin-bottom:0}
 .share-letter{grid-area:share;display:inline-flex;justify-self:start;align-items:center;min-height:44px;margin:1.15rem 0 -.5rem;text-underline-offset:.2em;font-size:1rem}
 .share-letter svg{width:1.05em;height:1.05em}
+#card-provider{grid-area:provider;margin:1.45rem 0 -.5rem;padding-top:1rem;border-top:1px solid #dfe5ec;color:#545c68;font-size:.885rem;text-wrap:pretty}
 @media(max-width:740px){
   #give{padding:36px 3.8vw 43px}
-  .gift-sheet{max-width:31rem;grid-template-columns:21% 1fr;grid-template-areas:'photo heading' 'methods methods' 'share share';padding:clamp(18px,5.4vw,30px);padding-top:2rem;column-gap:6%}
+  .gift-sheet{max-width:31rem;grid-template-columns:21% 1fr;grid-template-areas:'photo heading' 'methods methods' 'share share' 'provider provider';padding:clamp(18px,5.4vw,30px);padding-top:2rem;column-gap:6%}
   #give-title{font-size:clamp(1.74rem,7.1vw,2.25rem)}
   .ways{margin-top:1.6rem}
   .way{padding:.75rem .85rem;font-size:1rem;gap:.5em;min-height:52px}
   .ways p{font-size:.925rem}
+  #card-provider{margin:1rem 0 0;padding-top:.85rem}
   .share-letter{margin-top:.75rem}
 }
+@media(max-width:420px){#by-card .price{font-size:.82rem}}
 @media(max-width:370px){
   .way{padding:.65rem .6rem;gap:.4em;font-size:.97rem}
   .way svg:first-child{display:none}

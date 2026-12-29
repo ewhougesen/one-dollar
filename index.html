@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="qrcode.js"></script>
 <script defer src="app.js?v=7"></script>
 </head>
@@ -85,16 +85,17 @@
 <div class="fund-photo"><img src="college.jpg" width="204" height="204" loading="lazy" alt="A stethoscope, a pencil and a stack of medical books"></div>
 <h2 id="give-title">My college fund</h2>
 <div class="ways">
-<a class="way" id="by-card" href="https://cryptopayr.com/donate/dear-internet" rel="noreferrer" aria-describedby="card-terms">
-<svg aria-hidden="true"><use href="#card"/></svg><span>Give by card</span><span class="price">$10 minimum</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
+<a class="way" id="by-card" href="https://cryptopayr.com/donate/dear-internet" rel="noreferrer" aria-describedby="card-terms card-provider">
+<svg aria-hidden="true"><use href="#card"/></svg><span>Give by card</span><span class="price">Visa / Mastercard</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
 </a>
-<p id="card-terms">Use Visa or Mastercard on my mom’s CryptoPayr page. The card provider adds a fee and converts your gift to crypto.</p>
+<p id="card-terms">Choose “Card &amp; more” if it’s available for your amount and location. A card fee applies.</p>
 <button class="way" data-open="donate" aria-haspopup="dialog" aria-describedby="wallet-terms">
 <svg aria-hidden="true"><use href="#wallet"/></svg><span>Give with crypto</span><span class="price">$1–$10</span><svg aria-hidden="true"><use href="#arrow"/></svg>
 </button>
-<p id="wallet-terms">Send BTC, ETH or SOL. Only direct wallet gifts count toward the total here. You can add your name to the wall if you like.</p>
+<p id="wallet-terms">Send BTC, ETH or SOL. Only direct wallet gifts show up in the total here. Adding your name to the wall is optional.</p>
 </div>
 <button class="link share-letter" data-open="sharing" data-share-story><svg aria-hidden="true"><use href="#share"/></svg>Share my story</button>
+<p id="card-provider">My mom manages card gifts through CryptoPayr. The card provider converts your gift to crypto.</p>
 </div>
 </section>
 <section class="supporters" id="supporters" aria-labelledby="wall-title" tabindex="-1">
@@ -105,7 +106,7 @@
 <p id="wall-status" role="status">Checking for names…</p>
 <button id="more-names" class="link" hidden>See more names</button>
 </div>
-<p class="wall-note">Each name appears once after confirmation. Names left on CryptoPayr stay off this wall. Please don’t send again if your name is missing.</p>
+<p class="wall-note">Each name appears once after confirmation. Names entered at card checkout stay off this wall. Please don’t send again if your name is missing.</p>
 <button class="primary" data-open="donate" data-name-first>Give with a name</button>
 <div><a class="back" href="#top">Back to the top ↑</a></div>
 </section>
@@ -118,7 +119,7 @@
 <tbody id="currencies"></tbody>
 </table>
 <small id="fresh">Checking totals…</small>
-<p>This total tracks direct wallet transfers. Gifts through CryptoPayr are separate. We count each confirmed transfer once. The same person can give more than once.</p>
+<p>This total tracks direct wallet transfers. Card gifts are separate. We count each confirmed transfer once. The same person can give more than once.</p>
 <p>The dollar total uses prices when transfers are first counted. Tokens and internal Ethereum transfers aren’t included.</p>
 <a class="story-jump primary wide" href="#give">Ways to give</a>
 </dialog>
@@ -127,7 +128,7 @@
 <h2 id="storytitle">Why one dollar?</h2>
 <p>I want to go to college to study medicine. I can’t afford it, so I’m asking a lot of people for a small amount each.</p>
 <p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
-<p>My mom manages card donations through CryptoPayr. Their card minimum is $10, plus a fee. For smaller gifts you can send crypto directly to my wallet. The progress bar and thank-you wall track direct wallet gifts only.</p>
+<p>My mom manages card donations through CryptoPayr. The card option depends on your amount and location, and the provider adds a fee. The progress bar and thank-you wall track direct wallet gifts only.</p>
 <p>If you can’t give, sharing my letter means a lot to me too.</p>
 <div class="actions"><a class="story-jump primary" href="#give">Ways to give</a><button data-open="sharing">Share</button></div>
 </dialog>
