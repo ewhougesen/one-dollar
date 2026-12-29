@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $1 Experiment · A college fund built by strangers</title>
+<meta name="description" content="Can 100,000 strangers change one person’s life? I’m saving for college, one dollar at a time.">
+<link rel="canonical" href="https://ewhougesen.github.io/one-dollar/">
+<meta property="og:url" content="https://ewhougesen.github.io/one-dollar/">
+<meta property="og:title" content="Can 100,000 strangers change one person’s life?">
+<meta property="og:description" content="I’m saving for college, one dollar at a time. Come see what happens.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ewhougesen.github.io/one-dollar/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="coin.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0 1 10-3 5.4 5.4 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<header><div class="brand"><img src="coin.svg" width="47" height="47" alt="">The $1 Experiment</div>
+<button class="share" data-open="sharing"><svg><use href="#share"/></svg>Share</button></header>
+<main>
+<div class="intro">
+<h1>Can <span>100,000<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q89 -9 295 11Q300 12 293 17Q108 9 9 24Q1 24 4 20Z" fill="#ff7251"/></svg></span> strangers<br> change one person’s life?</h1>
+<p>My family and I can’t afford college. I’m trying something a little crazy. What if 100,000 people each gave <strong>just $1</strong> to my college fund?</p>
+<div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button><button data-open="story">How it works</button></div>
+</div>
+<div class="art"><img src="crowd.svg" alt="" fetchpriority="high"></div>
+</main>
+<dialog id="story" aria-labelledby="storytitle">
+<button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+<h2 id="storytitle">Why one dollar?</h2>
+<p>I want to go to college, and my parents and I can’t cover the cost. I’m starting to save now. I wanted to see how far I could get by asking a lot of people for a very small amount.</p>
+<p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
+<p>Gifts go directly to my personal wallet for my college fund. There’s no financial return. If you’d rather help for free, sharing the page means a lot to me.</p>
+<div class="actions"><button class="primary" data-open="donate">Give $1</button><button data-open="sharing">Share</button></div>
+</dialog>
+<dialog id="donate" aria-labelledby="givetitle">
+<button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+<h2 id="givetitle">Give $1</h2>
+<p>Choose one currency. In your wallet, enter <strong>$1 USD worth</strong> of that currency and check the network and fee before sending.</p>
+<div class="coins" role="group" aria-label="Currency"><button data-coin="sol" aria-pressed="true">SOL</button><button data-coin="btc" aria-pressed="false">BTC</button><button data-coin="eth" aria-pressed="false">ETH</button></div>
+<div class="payment" aria-live="polite">
+<strong id="network">Solana network</strong>
+<img id="qr" src="sol.png" width="160" height="160" alt="Solana address QR code">
+<code id="address"></code>
+</div>
+<button id="copy" class="primary wide">Copy address</button>
+<small>Personal gift for college. Transfers are generally irreversible. If the fee is too high, <button class="link" data-open="sharing">share instead</button>.</small>
+</dialog>
+<dialog id="sharing" aria-labelledby="sharetitle">
+<button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+<h2 id="sharetitle">Pass it on</h2>
+<p>Know someone who’d be curious about this experiment? Send them the link.</p>
+<code id="url"></code>
+<div class="actions"><button id="copylink" class="primary">Copy link</button><button id="native" hidden>Share…</button></div>
+</dialog>
+</body></html>
