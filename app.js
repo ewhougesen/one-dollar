@@ -84,13 +84,13 @@ async function getCatalog(){
   }catch{
     byId('name-invite').textContent='The thank-you wall is temporarily unavailable. Gifts still count without a name.'
     byId('wall-status').textContent='The name list is temporarily unavailable.'
-    document.querySelector('[data-name-first]').textContent='Give $1'
+    document.querySelector('[data-name-first]').textContent='Give with crypto'
   }
 }
 function showNameForm(open){
   nameForm.hidden=!open
   byId('gift-info').hidden=open
-  byId('givetitle').textContent=open?'Choose a name':'Give $1'
+  byId('givetitle').textContent=open?'Choose a name':'Give with crypto'
   give.scrollTop=0
   if(open){
     byId('wallet-help').textContent=walletHelp[coin()]+' A public note may add a fee.'
@@ -192,6 +192,10 @@ function select(code){
   document.querySelectorAll('[data-coin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coin===code)))
 }
 select('sol')
+document.querySelectorAll('a[href="#give"]').forEach(link=>link.onclick=()=>{
+  link.closest('dialog')?.close()
+  film.pause()
+})
 document.querySelectorAll('[data-coin]').forEach(b=>b.onclick=()=>{
   if(coin()===b.dataset.coin)return
   const editing=!nameForm.hidden
@@ -201,7 +205,7 @@ document.querySelectorAll('[data-coin]').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   document.querySelector('dialog[open]')?.close()
   byId('copylink').textContent='Copy link'
-  select(document.querySelector('[aria-pressed=true]').dataset.coin)
+  select(coin())
   if(b.dataset.open==='sharing'){
     const storyLink=b.hasAttribute('data-share-story')||(b.closest('dialog')&&location.hash==='#my-story')
     byId('url').textContent=storyLink?url+'#my-story':url
@@ -237,7 +241,7 @@ byId('copylink').onclick=e=>copy('url',e.currentTarget)
 if(navigator.share){
   byId('native').hidden=false
   byId('native').onclick=async()=>{
-    try{await navigator.share({title:'The $1 Experiment',text:'Can 100,000 strangers help one person go to college?',url:byId('url').textContent})}
+    try{await navigator.share({title:'Dear Internet · My college fund',text:'Can 100,000 strangers help one person go to college?',url:byId('url').textContent})}
     catch(e){if(e.name!=='AbortError')byId('native').hidden=true}
   }
 }
@@ -261,7 +265,7 @@ function showTotals(snapshot){
   const count=rows.reduce((n,r)=>n+r.count,0)
   const checked=new Date(oldest*1000).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
   byId('amount').textContent=money(raised)
-  byId('gifts').textContent=number.format(count)+(count===1?' donation':' donations')
+  byId('gifts').textContent=number.format(count)+(count===1?' wallet gift':' wallet gifts')
   byId('gifts').parentElement.setAttribute('aria-label',byId('gifts').textContent+'. View donation breakdown')
   byId('meter').value=Math.min(100000,raised)
   byId('meter').setAttribute('aria-valuetext',money(raised)+' of $100,000')

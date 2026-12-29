@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The $1 Experiment · A college fund built by strangers</title>
+<title>Dear Internet · My college fund</title>
+<meta property="og:site_name" content="Dear Internet">
 <meta name="description" content="Can 100,000 strangers change one person’s life? I’m saving for college, one dollar at a time.">
 <link rel="canonical" href="https://ewhougesen.github.io/one-dollar/">
 <meta property="og:url" content="https://ewhougesen.github.io/one-dollar/">
@@ -18,25 +19,27 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="qrcode.js"></script>
-<script defer src="app.js?v=6"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
 <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></symbol>
-<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0 1 10-3 5.4 5.4 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M3 8V7a2 2 0 0 1 1.6-2l12-2v4M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
 <main>
 <div class="landing" id="top">
-<header><div class="brand"><img src="coin.svg" width="47" height="47" alt="">The $1 Experiment</div>
+<header><div class="brand"><img src="college.jpg" width="46" height="46" alt=""><img src="dear.svg" width="180" height="30" alt="Dear Internet"></div>
 <button class="share" data-open="sharing"><svg><use href="#share"/></svg>Share</button></header>
 <div class="hero">
 <div class="intro">
 <h1>Can <span>100,000<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q89 -9 295 11Q300 12 293 17Q108 9 9 24Q1 24 4 20Z" fill="#ff7251"/></svg></span> strangers<br> change one person’s life?</h1>
 <p>I’ve always wanted to study medicine. My family can’t afford college, so I’m asking people who can spare <strong>$1</strong> to help me get there.</p>
-<section class="fund" aria-label="College fund progress">
+<section class="fund" aria-label="Direct wallet gifts toward my college fund">
 <div class="fundrow">
 <span><strong id="amount">—</strong> of $100,000</span>
 <button type="button" class="details" data-open="breakdown" aria-label="View donation breakdown"><span id="gifts">Checking totals</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
@@ -44,9 +47,9 @@
 <progress id="meter" aria-label="Raised toward $100,000" max="100000"></progress>
 <span id="delayed" role="status" hidden></span>
 </section>
-<div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button>
-<a class="story-jump" href="#my-story">My Story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
-<div class="more-links"><button class="link how" data-open="story">How it works</button><span aria-hidden="true">·</span><a class="how" href="#supporters">Your name on the wall</a></div>
+<div class="actions"><a class="story-jump primary" href="#give"><svg aria-hidden="true"><use href="#card"/></svg>Donate</a>
+<a class="story-jump" href="#my-story">My story<svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a></div>
+<div class="more-links"><button class="link how" data-open="story">How it works</button><span aria-hidden="true">·</span><a class="how" href="#supporters">Thank-you wall</a></div>
 </div>
 <div class="art"><img src="crowd.svg" alt="" fetchpriority="high"></div>
 </div>
@@ -75,49 +78,63 @@
 <img class="thanks" src="thanks.svg" alt="Thanks for reading." width="320" height="44">
 </article>
 </div>
-<div class="actions">
-<button class="primary" data-open="donate"><svg><use href="#heart"/></svg>Give $1</button>
-<button data-open="sharing" data-share-story><svg><use href="#share"/></svg>Share my story</button>
+</section>
+<section id="give" aria-labelledby="give-title" tabindex="-1">
+<div class="gift-sheet">
+<!-- Dear Internet's channel photo by Bermix Studio, https://unsplash.com/photos/00heEp9LFP0 -->
+<div class="fund-photo"><img src="college.jpg" width="204" height="204" loading="lazy" alt="A stethoscope, a pencil and a stack of medical books"></div>
+<h2 id="give-title">My college fund</h2>
+<div class="ways">
+<a class="way" id="by-card" href="https://cryptopayr.com/donate/dear-internet" rel="noreferrer" aria-describedby="card-terms">
+<svg aria-hidden="true"><use href="#card"/></svg><span>Give by card</span><span class="price">$10 minimum</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<p id="card-terms">Use Visa or Mastercard on my mom’s CryptoPayr page. The card provider adds a fee and converts your gift to crypto.</p>
+<button class="way" data-open="donate" aria-haspopup="dialog" aria-describedby="wallet-terms">
+<svg aria-hidden="true"><use href="#wallet"/></svg><span>Give with crypto</span><span class="price">$1–$10</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+</button>
+<p id="wallet-terms">Send BTC, ETH or SOL. Only direct wallet gifts count toward the total here. You can add your name to the wall if you like.</p>
+</div>
+<button class="link share-letter" data-open="sharing" data-share-story><svg aria-hidden="true"><use href="#share"/></svg>Share my story</button>
 </div>
 </section>
 <section class="supporters" id="supporters" aria-labelledby="wall-title" tabindex="-1">
 <h2 id="wall-title">Thank-you wall</h2>
-<p>When you donate, I’d love to thank you by name right here. Pick a first name, nickname or initial from the list and send its public code with your gift using a supported wallet.</p>
+<p>If you give directly from a crypto wallet, I’d love to thank you here. Choose a first name, nickname or initial and include its public code with your gift.</p>
 <div class="wall">
 <ul id="names" aria-label="Names chosen by supporters" hidden></ul>
 <p id="wall-status" role="status">Checking for names…</p>
 <button id="more-names" class="link" hidden>See more names</button>
 </div>
-<p class="wall-note">Names appear after your gift is confirmed and the page updates. Each name appears once, even if people share it. Gifts without a code still count. Please don’t send again if your name is missing.</p>
-<button class="primary" data-open="donate" data-name-first><svg><use href="#heart"/></svg>Give with a name</button>
+<p class="wall-note">Each name appears once after confirmation. Names left on CryptoPayr stay off this wall. Please don’t send again if your name is missing.</p>
+<button class="primary" data-open="donate" data-name-first>Give with a name</button>
 <div><a class="back" href="#top">Back to the top ↑</a></div>
 </section>
 </main>
 <dialog id="breakdown" aria-labelledby="breaktitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
-<h2 id="breaktitle">Donations</h2>
+<h2 id="breaktitle">Wallet gifts</h2>
 <table>
 <thead><tr><th>Currency</th><th>Donations</th><th>Est. USD</th></tr></thead>
 <tbody id="currencies"></tbody>
 </table>
 <small id="fresh">Checking totals…</small>
-<p>Each confirmed incoming transfer of BTC, ETH or SOL since launch counts once. One person can give more than once. We can’t tell whether a transfer was meant as a donation.</p>
+<p>This total tracks direct wallet transfers. Gifts through CryptoPayr are separate. We count each confirmed transfer once. The same person can give more than once.</p>
 <p>The dollar total uses prices when transfers are first counted. Tokens and internal Ethereum transfers aren’t included.</p>
-<button class="primary wide" data-open="donate">Give $1</button>
+<a class="story-jump primary wide" href="#give">Ways to give</a>
 </dialog>
 <dialog id="story" aria-labelledby="storytitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2 id="storytitle">Why one dollar?</h2>
 <p>I want to go to college to study medicine. I can’t afford it, so I’m asking a lot of people for a small amount each.</p>
 <p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
-<p>Gifts go directly to my personal wallet for my college fund. There’s no financial return. If you’d rather help for free, sharing the page means a lot to me.</p>
-<p>If you’d like your name on my thank-you wall, choose it before sending. Your wallet needs to include the public code with your donation.</p>
-<div class="actions"><button class="primary" data-open="donate">Give $1</button><button data-open="sharing">Share</button></div>
+<p>My mom manages card donations through CryptoPayr. Their card minimum is $10, plus a fee. For smaller gifts you can send crypto directly to my wallet. The progress bar and thank-you wall track direct wallet gifts only.</p>
+<p>If you can’t give, sharing my letter means a lot to me too.</p>
+<div class="actions"><a class="story-jump primary" href="#give">Ways to give</a><button data-open="sharing">Share</button></div>
 </dialog>
 <dialog id="donate" aria-labelledby="givetitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
-<h2 id="givetitle">Give $1</h2>
-<p>Choose one currency. In your wallet, enter <strong>$1 USD worth</strong> of that currency and check the network and fee before sending.</p>
+<h2 id="givetitle">Give with crypto</h2>
+<p>Choose one currency. Enter <strong>$1–$10 USD worth</strong> in your wallet and check the network and fee before sending.</p>
 <div class="coins" role="group" aria-label="Currency"><button data-coin="sol" aria-pressed="true">SOL</button><button data-coin="btc" aria-pressed="false">BTC</button><button data-coin="eth" aria-pressed="false">ETH</button></div>
 <div id="gift-info">
 <div id="name-invite"><button class="link" id="choose-name">Add my name to the thank-you wall</button> <span>(optional)</span></div>
