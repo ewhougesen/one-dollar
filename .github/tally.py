@@ -1,8 +1,9 @@
-"""Read-only public-chain indexer. Keep only aggregate amounts and processed heights."""
+"""Read-only totals plus a set of opt-in name IDs. Never save arbitrary notes."""
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
 from pathlib import Path
+import re
 import sys
 import time
 from urllib.request import Request, urlopen
@@ -12,6 +13,51 @@ BTC = 'bc1qxtakc88se9mec76j9qe3myckm55hr2gelyqgkm'
 ETH = '0xd3C65bD82ceC9fe968ECA95F5B2aCbe62586d20d'
 SOL = 'AHaJUbJgsyu7xgTXoDpReNdPg5kbWW5QEGxU37665onT'
 SCALE = {'btc':10**8, 'eth':10**18, 'sol':10**9}
+
+# Codes are 1-based positions. Keep the name catalog append-only.
+NAME_COUNT = len(json.loads((Path(__file__).resolve().parents[1]/'names.json').read_text(encoding='utf-8'))['names'])
+TAG_SIZE = len('OD1-SHOW-00001')
+
+def name_code(note):
+    match = re.fullmatch(r'OD1-SHOW-([0-9]{5})', note) if isinstance(note, str) else None
+    if match and 1 <= int(match[1]) <= NAME_COUNT:
+        return int(match[1])
+
+def hex_code(data):
+    if isinstance(data, str) and len(data)==TAG_SIZE*2:
+        try:
+            return name_code(bytes.fromhex(data).decode('ascii'))
+        except ValueError:
+            return None
+
+def bitcoin_code(tx):
+    notes = [v.get('scriptpubkey','').lower() for v in tx['vout']
+             if v.get('scriptpubkey','').lower().startswith('6a')]
+    if len(notes)==1:
+        for prefix in (f'6a{TAG_SIZE:02x}', f'6a4c{TAG_SIZE:02x}'):
+            if notes[0].startswith(prefix):
+                return hex_code(notes[0][len(prefix):])
+
+def solana_code(tx):
+    # Accept a single memo adjacent to a direct, signed native transfer.
+    # No names from inner instructions, unrelated calls or ambiguous memos.
+    msg=tx['transaction']['message']
+    instructions=msg['instructions']
+    signers={k['pubkey'] for k in msg['accountKeys'] if k['signer']}
+    memos=[i for i,ix in enumerate(instructions) if ix.get('program')=='spl-memo']
+    if len(memos)!=1: return None
+    i=memos[0]
+    code=name_code(instructions[i].get('parsed'))
+    if not code: return None
+    for j in (i-1,i+1):
+        if not 0<=j<len(instructions): continue
+        ix=instructions[j]
+        parsed=ix.get('parsed',{})
+        if ix.get('program')!='system' or not isinstance(parsed,dict) or parsed.get('type')!='transfer':
+            continue
+        info=parsed['info']
+        if info['destination']==SOL and info['source'] in signers and int(info['lamports'])>0:
+            return code
 
 def request(url, payload=None):
     data = json.dumps(payload).encode() if payload else None
@@ -53,7 +99,8 @@ def bitcoin(last):
             if not status['confirmed']: continue
             if status['block_height']<=last: return
             if status['block_time']>=START:
-                yield status['block_height'],tx['txid'],bitcoin_value(tx)
+                value=bitcoin_value(tx)
+                yield status['block_height'],tx['txid'],value,bitcoin_code(tx) if value else None
         if len(rows)<25 or rows[-1]['status']['block_time']<START-7200: return
         cursor='/'+rows[-1]['txid']
 
@@ -77,7 +124,9 @@ def ethereum(last):
             if (tx.get('to') or '').lower()==ETH.lower() and tx['from'].lower()!=ETH.lower() and int(tx['value'],16)>0:
                 receipt=rpc(urls,'eth_getTransactionReceipt',[txid])
                 if int(receipt['status'],16)==1: value=int(tx['value'],16)
-            yield height,txid,value
+            data=tx.get('input') or ''
+            code=hex_code(data[2:]) if value and data.startswith('0x') else None
+            yield height,txid,value,code
         bottom=min(t['block_height'] for t in txs)
         if bottom<=last or when<START or len(page['txs'])<50: return
         cursor='&before='+str(bottom)
@@ -108,11 +157,13 @@ def solana(last):
         for row in rows:
             if row['slot']<=last or row['blockTime']<START: return
             value=0
+            code=None
             if row['err'] is None:
                 tx=rpc(urls,'getTransaction',[row['signature'],dict(encoding='jsonParsed',commitment='finalized',maxSupportedTransactionVersion=0)])
                 value=sol_value(tx)
+                if value: code=solana_code(tx)
                 time.sleep(.25)
-            yield row['slot'],row['signature'],value
+            yield row['slot'],row['signature'],value,code
         if len(rows)<options['limit']: return
         options['before']=rows[-1]['signature']
 
@@ -131,16 +182,20 @@ def advance(coin, state, reader):
     old=state.get('height',0)
     height=old
     received={}
-    for block,txid,value in reader(old):
+    codes={n for n in state.get('publicCodes',[]) if type(n) is int and 1<=n<=NAME_COUNT}
+    for block,txid,value,*extra in reader(old):
         if block<=old: continue
         height=max(height,block)
-        if value>0: received[txid]=value
+        if value>0 and txid not in received:
+            received[txid]=value
+            if len(extra)==1 and type(extra[0]) is int and 1<=extra[0]<=NAME_COUNT:
+                codes.add(extra[0])
     units=sum(received.values())
     amount=Decimal(state.get('usd','0'))
     if units: amount+=Decimal(units)*price(coin)/SCALE[coin]
     return dict(height=height,count=state.get('count',0)+len(received),
                 units=str(int(state.get('units',0))+units),usd=format(amount,'.8f'),
-                checked=int(time.time()))
+                checked=int(time.time()),publicCodes=sorted(codes))
 
 if __name__=='__main__':
     dest=Path(sys.argv[1])

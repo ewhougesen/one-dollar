@@ -116,3 +116,73 @@ th:first-child,td:first-child{text-align:left}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){.story-jump{transition:none}}
+
+/* The notebook film and its written version */
+[hidden]{display:none!important}
+.more-links{display:flex;justify-content:center;align-items:baseline;gap:.45rem}
+.more-links span{margin:auto 0 11px}
+.more-links a{color:inherit}
+.story-section{padding-bottom:clamp(38px,6vh,72px)}
+.story-layout{display:grid;grid-template-columns:minmax(0,21.5rem) minmax(0,44rem);justify-content:center;gap:clamp(28px,3.8vw,66px);align-items:center}
+.notebook{width:100%;margin:0 auto}
+.screen{position:relative;background:#e7e4d7;border-radius:12px;box-shadow:0 12px 24px -8px #85562d55;overflow:hidden}
+#film{width:100%;height:auto;aspect-ratio:9/16;display:block}
+#play{position:absolute;bottom:7.3%;left:50%;transform:translateX(-50%);white-space:nowrap;min-height:44px;gap:.42rem;padding:.68em 1.05em;background:var(--gold);font-size:1rem;box-shadow:0 3px var(--ink)}
+#play:hover{background:#ffe97f}
+#play span{font-size:.875rem;letter-spacing:0;font-variant-numeric:tabular-nums;padding-left:.16em}
+#play svg{fill:currentColor;width:1em;height:1em}
+.notebook figcaption{font-size:.84rem;margin-top:1.04rem;color:#5e4d35}
+.notebook a,.supporters a{color:inherit;text-underline-offset:.18em}
+@media(min-width:901px) and (max-width:1130px){
+ .story-layout{grid-template-columns:minmax(0,.84fr) minmax(0,1.56fr);gap:3vw}
+ .letter{--rule:1.5em;padding-right:1.65em;--row:1.55em}
+}
+@media(max-width:900px){
+ .story-layout{grid-template-columns:minmax(0,44rem);gap:1.65rem}
+ .notebook{width:min(100%,21.5rem,max(226px,39svh))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .notebook{width:min(100%,190px)}
+ #play{font-size:.9rem;padding:.5em .7em}
+}
+/* Donors can explicitly opt in to a public display name. */
+.supporters{padding:clamp(42px,8vh,90px) 5vw 25px;border-top:2px solid;text-align:center;outline:none}
+.supporters h2{margin:0;font-size:clamp(2.4rem,4.2vw,3.8rem)}
+.supporters>p{max-width:38rem;margin:1.05em auto;text-wrap:pretty}
+.supporters .wall-note{font-size:.93rem;margin:1.3rem auto 1.65rem;max-width:34rem}
+.wall{width:min(100%,46rem);margin:1.8rem auto 0;border-radius:6px;border:1px solid #e1d6be;padding:1.1rem 1.2rem;background:#fffefa;box-shadow:0 4px 0 -1px #fffbee,0 4px 0 #d9cdb6}
+#names{list-style:none;padding:0;display:flex;gap:.65em 1.4em;flex-wrap:wrap;justify-content:center;margin:.45rem 0}
+#names li{font:650 1.28rem Bric,system-ui,sans-serif;letter-spacing:-.02em;color:#1b3058;background:linear-gradient(transparent 68%,#ffe790 68% 93%,transparent 93%)}
+#names li:nth-child(3n){transform:rotate(-2deg)}
+#names li:nth-child(3n+1){transform:rotate(1deg)}
+#wall-status{margin:.5rem auto;color:#625744;font-size:1rem}
+#more-names{margin:.75rem auto .2rem}
+.supporters>.primary{margin:0 auto;font-size:1rem;min-height:50px}
+#name-invite{text-align:center;font-size:.94rem;line-height:1.5;margin:1.15rem auto}
+#name-invite span{color:#5d584e;font-size:.875rem}
+#donate .link{text-underline-offset:.15em}
+#donate p{font-size:1rem}
+#name-form{margin-top:1.25rem}
+#name-form>label:first-child{font-size:1rem;font-weight:700}
+#nickname{width:100%;border:1.6px solid var(--ink);font:500 1rem DM,system-ui,sans-serif;border-radius:10px;padding:.72rem .8rem;margin:.5rem 0 .45rem}
+#name-form p,#named-gift p{font-size:.91rem;line-height:1.45}
+#name-form #name-help{margin:0}
+#name-form .actions button{padding:.68rem}
+.consent{display:flex;gap:.65rem;align-items:flex-start;line-height:1.42;font-size:.95rem;cursor:pointer}
+#consent{flex:none;width:20px;height:20px;margin:.05rem 0;accent-color:var(--ink)}
+#named-gift{margin-top:1rem;padding:1rem;background:#fff0c8;border-radius:12px}
+.name-row{display:flex;align-items:center;justify-content:space-between;font-size:.96rem;gap:.6rem;flex-wrap:wrap}
+.name-row+.name-row{margin-top:.65rem}
+#tag{font-size:.98rem;background:#fffdf6;padding:.38em .6em;border-radius:6px}
+#named-gift p{margin:.7rem 0 0}
+#donate:has(#named-gift:not([hidden])) .payment{margin:14px auto 10px}
+#donate:has(#named-gift:not([hidden])) .payment img{width:clamp(132px,19vh,166px)}
+#donate:has(#name-form:not([hidden]))>p{display:none}
+#donate:has(#name-form:not([hidden])) .coins{margin-top:1.08rem}
+input:focus-visible,video:focus-visible{outline:3px solid #5542d8;outline-offset:3px}
+@media(max-width:380px){
+ #named-gift{padding:.8rem}
+ .name-row{font-size:.915rem}
+ #tag{font-size:.9rem}
+ .more-links{gap:.18rem}
+}

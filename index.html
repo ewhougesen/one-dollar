@@ -18,8 +18,9 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="qrcode.js"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -45,13 +46,25 @@
 </section>
 <div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button>
 <a class="story-jump" href="#my-story">My Story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
-<button class="link how" data-open="story">How it works</button>
+<div class="more-links"><button class="link how" data-open="story">How it works</button><span aria-hidden="true">·</span><a class="how" href="#supporters">Your name on the wall</a></div>
 </div>
 <div class="art"><img src="crowd.svg" alt="" fetchpriority="high"></div>
 </div>
 </div>
 <section class="story-section" id="my-story" aria-labelledby="my-title" tabindex="-1">
 <h2 id="my-title">My Story</h2>
+<div class="story-layout">
+<figure class="notebook">
+<div class="screen">
+<video id="film" width="720" height="1280" preload="none" poster="notebook-poster.jpg" controls playsinline aria-label="My story in five handwritten pages">
+<source src="my-story.mp4" type="video/mp4">
+<track kind="captions" label="English" src="my-story.vtt" srclang="en">
+<a href="my-story.mp4">Watch the notebook video</a>
+</video>
+<button id="play" hidden aria-label="Play my story, 24 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3L21 12L7 21Z"/></svg>Play my story <span>0:24</span></button>
+</div>
+<figcaption>A letter in five pages · <a href="https://www.pexels.com/video/blank-notebook-and-pen-6177023/" rel="noopener noreferrer" target="_blank">Notebook footage</a></figcaption>
+</figure>
 <article class="letter" aria-label="A letter about my college fund">
 <img class="hello" src="dear.svg" alt="Dear internet," width="320" height="54">
 <p>I’ve wanted to study medicine for as long as I can remember. I used to wonder where I’d go to college. Now I wonder if I’ll get to go at all.</p>
@@ -61,11 +74,23 @@
 <p>If you have a dollar to spare, it’ll go toward my college fund. If you can’t give, sharing my story would mean a lot to me too.</p>
 <img class="thanks" src="thanks.svg" alt="Thanks for reading." width="320" height="44">
 </article>
+</div>
 <div class="actions">
 <button class="primary" data-open="donate"><svg><use href="#heart"/></svg>Give $1</button>
 <button data-open="sharing" data-share-story><svg><use href="#share"/></svg>Share my story</button>
 </div>
-<a class="back" href="#top">Back to the top ↑</a>
+</section>
+<section class="supporters" id="supporters" aria-labelledby="wall-title" tabindex="-1">
+<h2 id="wall-title">Thank-you wall</h2>
+<p>When you donate, I’d love to thank you by name right here. Pick a first name, nickname or initial from the list and send its public code with your gift using a supported wallet.</p>
+<div class="wall">
+<ul id="names" aria-label="Names chosen by supporters" hidden></ul>
+<p id="wall-status" role="status">Checking for names…</p>
+<button id="more-names" class="link" hidden>See more names</button>
+</div>
+<p class="wall-note">Names appear after your gift is confirmed and the page updates. Each name appears once, even if people share it. Gifts without a code still count. Please don’t send again if your name is missing.</p>
+<button class="primary" data-open="donate" data-name-first><svg><use href="#heart"/></svg>Give with a name</button>
+<div><a class="back" href="#top">Back to the top ↑</a></div>
 </section>
 </main>
 <dialog id="breakdown" aria-labelledby="breaktitle">
@@ -86,6 +111,7 @@
 <p>I want to go to college to study medicine. I can’t afford it, so I’m asking a lot of people for a small amount each.</p>
 <p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
 <p>Gifts go directly to my personal wallet for my college fund. There’s no financial return. If you’d rather help for free, sharing the page means a lot to me.</p>
+<p>If you’d like your name on my thank-you wall, choose it before sending. Your wallet needs to include the public code with your donation.</p>
 <div class="actions"><button class="primary" data-open="donate">Give $1</button><button data-open="sharing">Share</button></div>
 </dialog>
 <dialog id="donate" aria-labelledby="givetitle">
@@ -93,6 +119,13 @@
 <h2 id="givetitle">Give $1</h2>
 <p>Choose one currency. In your wallet, enter <strong>$1 USD worth</strong> of that currency and check the network and fee before sending.</p>
 <div class="coins" role="group" aria-label="Currency"><button data-coin="sol" aria-pressed="true">SOL</button><button data-coin="btc" aria-pressed="false">BTC</button><button data-coin="eth" aria-pressed="false">ETH</button></div>
+<div id="gift-info">
+<div id="name-invite"><button class="link" id="choose-name">Add my name to the thank-you wall</button> <span>(optional)</span></div>
+<div id="named-gift" hidden>
+<div class="name-row"><span>Show <strong id="chosen"></strong> on the wall</span><button class="link" id="remove-name">Remove</button></div>
+<div class="name-row"><code id="tag"></code><button class="link" id="copytag">Copy code</button></div>
+<p id="include-code"></p>
+</div>
 <div class="payment" aria-live="polite">
 <strong id="network">Solana network</strong>
 <img id="qr" src="sol.png" width="160" height="160" alt="Solana address QR code">
@@ -100,6 +133,16 @@
 </div>
 <button id="copy" class="primary wide">Copy address</button>
 <small>Personal gift for college. Transfers are generally irreversible. If the fee is too high, <button class="link" data-open="sharing">share instead</button>.</small>
+</div>
+<form id="name-form" hidden>
+<label for="nickname">Name on the thank-you wall</label>
+<input id="nickname" list="available-names" placeholder="Type a name or initial" maxlength="24" autocomplete="off" spellcheck="false" required aria-describedby="name-help">
+<datalist id="available-names"></datalist>
+<p id="name-help">Choose from the list, use your initial or <button type="button" class="link" id="suggest">try a nickname</button>.</p>
+<p id="wallet-help"></p>
+<label class="consent"><input type="checkbox" id="consent" required><span>I want this name shown publicly. The code stays on the blockchain and can link my name to my wallet and donation permanently.</span></label>
+<div class="actions"><button type="button" id="skip">Go back</button><button class="primary" type="submit">Use this name</button></div>
+</form>
 </dialog>
 <dialog id="sharing" aria-labelledby="sharetitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
