@@ -24,7 +24,7 @@ film.onended=()=>{
   film.controls=false
   play.hidden=false
   play.firstChild.nextSibling.textContent='Replay '
-  play.setAttribute('aria-label','Replay my story, 24 seconds')
+  play.setAttribute('aria-label','Replay my story, 33 seconds')
 }
 
 // 1-based positions in names.json are permanent. Append new choices at the end.
