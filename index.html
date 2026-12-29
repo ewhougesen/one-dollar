@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fffaf0">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -29,10 +29,30 @@
 <div class="intro">
 <h1>Can <span>100,000<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q89 -9 295 11Q300 12 293 17Q108 9 9 24Q1 24 4 20Z" fill="#ff7251"/></svg></span> strangers<br> change one person’s life?</h1>
 <p>My family and I can’t afford college. I’m trying something a little crazy. What if 100,000 people each gave <strong>just $1</strong> to my college fund?</p>
+<section class="fund" aria-label="College fund progress">
+<div class="fundrow">
+<span><strong id="amount">—</strong> of $100,000</span>
+<button type="button" class="details" data-open="breakdown" aria-label="View donation breakdown"><span id="gifts">Checking totals</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
+</div>
+<progress id="meter" aria-label="Raised toward $100,000" max="100000"></progress>
+<span id="delayed" role="status" hidden></span>
+</section>
 <div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button><button data-open="story">How it works</button></div>
 </div>
 <div class="art"><img src="crowd.svg" alt="" fetchpriority="high"></div>
 </main>
+<dialog id="breakdown" aria-labelledby="breaktitle">
+<button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+<h2 id="breaktitle">Donations</h2>
+<table>
+<thead><tr><th>Currency</th><th>Donations</th><th>Est. USD</th></tr></thead>
+<tbody id="currencies"></tbody>
+</table>
+<small id="fresh">Checking totals…</small>
+<p>Each confirmed incoming transfer of BTC, ETH or SOL since launch counts once. One person can give more than once. We can’t tell whether a transfer was meant as a donation.</p>
+<p>The dollar total uses prices when transfers are first counted. Tokens and internal Ethereum transfers aren’t included.</p>
+<button class="primary wide" data-open="donate">Give $1</button>
+</dialog>
 <dialog id="story" aria-labelledby="storytitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2 id="storytitle">Why one dollar?</h2>

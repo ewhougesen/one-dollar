@@ -55,3 +55,35 @@ dialog{padding:24px 20px}
 }
 @media(max-width:360px){.intro button{padding:.6em 1em}.share svg{display:none}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* College fund progress */
+.fund{width:min(100%,32rem);margin:clamp(18px,2.7vh,36px) auto 0;text-align:left}
+.fundrow{display:flex;align-items:baseline;justify-content:space-between;gap:0 12px;flex-wrap:wrap;font-size:1rem;font-weight:550;letter-spacing:-.02em}
+#amount{font:800 1.65rem Bric,sans-serif;letter-spacing:-.045em;margin-right:.12em}
+.intro .details{background:transparent;box-shadow:none;border:0;border-radius:4px;padding:.55em 0;min-width:0;min-height:0;font:700 1rem DM,sans-serif;gap:.32rem;transform:none}
+.details svg{width:1em;height:1em}
+.details:hover{text-decoration:underline}
+progress{display:block;width:100%;height:17px;border:2px solid var(--ink);border-radius:100px;overflow:hidden;background:#fffef9;appearance:none;color:#68dca1}
+progress::-webkit-progress-bar{background:#fffef9}
+progress::-webkit-progress-value{background:#68dca1;border-radius:100px}
+progress::-moz-progress-bar{background:#68dca1;border-radius:100px}
+#delayed:not([hidden]){display:block;text-align:center;margin-top:8px;font-size:.86rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:18px 0 0}
+th,td{text-align:right;border-bottom:1px solid #d6d1c5;padding:.62rem 0}
+th{font-size:.875rem}
+th:first-child,td:first-child{text-align:left}
+#fresh{color:#5d584e;margin:10px 0}
+@media(min-width:721px){
+ .intro{padding-top:clamp(31px,4.7vh,75px)}
+ h1{font-size:clamp(2.5rem,min(7.7vw,10.7vh),9.2rem)}
+ .intro p{margin-top:clamp(20px,3vh,36px)}
+ .intro .actions{margin-top:clamp(24px,3.8vh,44px)}
+ .art{height:clamp(195px,min(25.69vw,31vh),570px)}
+}
+@media(max-width:720px){
+ .intro{padding-top:34px}
+ .fund{max-width:24rem}
+ .fundrow,.intro .details{font-size:.925rem}
+ #amount{font-size:1.42rem}
+ .art{height:clamp(167px,25svh,270px)}
+}

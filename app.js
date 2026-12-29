@@ -50,3 +50,58 @@ if(navigator.share){
     catch(e){if(e.name!=='AbortError')byId('native').hidden=true}
   }
 }
+
+// The public snapshot contains only aggregate counts, values and checkpoints.
+const summaryURL='https://raw.githubusercontent.com/ewhougesen/one-dollar/totals/progress.json'
+const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const number=new Intl.NumberFormat('en-US')
+const money=n=>n===0?'$0':n<0.005?'<$0.01':currency.format(n)
+let lastCheck=0
+function showTotals(snapshot){
+  const codes=['btc','eth','sol']
+  const rows=codes.map(c=>snapshot[c])
+  if(!rows.every(r=>Number.isSafeInteger(r.count)&&r.count>=0&&Number.isFinite(+r.usd)&&+r.usd>=0&&Number.isSafeInteger(r.checked)))throw Error('Missing data')
+  const oldest=Math.min(...rows.map(r=>r.checked))
+  if(oldest<lastCheck)return
+  lastCheck=oldest
+  const raised=rows.reduce((n,r)=>n+Number(r.usd),0)
+  const count=rows.reduce((n,r)=>n+r.count,0)
+  const checked=new Date(oldest*1000).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+  byId('amount').textContent=money(raised)
+  byId('gifts').textContent=number.format(count)+(count===1?' donation':' donations')
+  byId('gifts').parentElement.setAttribute('aria-label',byId('gifts').textContent+'. View donation breakdown')
+  byId('meter').value=Math.min(100000,raised)
+  byId('meter').setAttribute('aria-valuetext',money(raised)+' of $100,000')
+  byId('currencies').replaceChildren(...rows.map((r,i)=>{
+    const row=document.createElement('tr')
+    for(const text of [codes[i].toUpperCase(),number.format(r.count),money(+r.usd)]){
+      const cell=document.createElement('td')
+      cell.textContent=text
+      row.append(cell)
+    }
+    return row
+  }))
+  byId('fresh').textContent='Checked through '+checked+' · Scheduled hourly'
+  byId('delayed').textContent='Last checked '+checked
+  byId('delayed').hidden=(Date.now()/1000-oldest)<3*3600
+}
+async function refreshTotals(){
+  if(document.hidden)return
+  for(const path of [summaryURL,'progress.json']){
+    try{
+      const response=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+      if(!response.ok)continue
+      showTotals(await response.json())
+      if(path!==summaryURL)byId('delayed').hidden=false
+      return
+    }catch{}
+  }
+  byId('delayed').hidden=false
+  if(!lastCheck){
+    byId('gifts').textContent='View details'
+    byId('fresh').textContent=byId('delayed').textContent='Totals temporarily unavailable'
+  }
+}
+refreshTotals()
+setInterval(refreshTotals,300000)
+document.addEventListener('visibilitychange',refreshTotals)
