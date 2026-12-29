@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ewhougesen.github.io/one-dollar/">
 <meta property="og:url" content="https://ewhougesen.github.io/one-dollar/">
 <meta property="og:title" content="Can 100,000 strangers change one person’s life?">
-<meta property="og:description" content="I’m saving for college, one dollar at a time. Come see what happens.">
+<meta property="og:description" content="I’ve always wanted to study medicine. I’m saving for college, one dollar at a time.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ewhougesen.github.io/one-dollar/card.png">
 <meta property="og:image:width" content="1200">
@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -27,12 +27,14 @@
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0 1 10-3 5.4 5.4 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
+<main>
+<div class="landing" id="top">
 <header><div class="brand"><img src="coin.svg" width="47" height="47" alt="">The $1 Experiment</div>
 <button class="share" data-open="sharing"><svg><use href="#share"/></svg>Share</button></header>
-<main>
+<div class="hero">
 <div class="intro">
 <h1>Can <span>100,000<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q89 -9 295 11Q300 12 293 17Q108 9 9 24Q1 24 4 20Z" fill="#ff7251"/></svg></span> strangers<br> change one person’s life?</h1>
-<p>My family and I can’t afford college. I’m trying something a little crazy. What if 100,000 people each gave <strong>just $1</strong> to my college fund?</p>
+<p>I’ve always wanted to study medicine. My family can’t afford college, so I’m asking people who can spare <strong>$1</strong> to help me get there.</p>
 <section class="fund" aria-label="College fund progress">
 <div class="fundrow">
 <span><strong id="amount">—</strong> of $100,000</span>
@@ -41,9 +43,30 @@
 <progress id="meter" aria-label="Raised toward $100,000" max="100000"></progress>
 <span id="delayed" role="status" hidden></span>
 </section>
-<div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button><button data-open="story">How it works</button></div>
+<div class="actions"><button data-open="donate" class="primary"><svg><use href="#heart"/></svg>Give $1</button>
+<a class="story-jump" href="#my-story">My Story<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<button class="link how" data-open="story">How it works</button>
 </div>
 <div class="art"><img src="crowd.svg" alt="" fetchpriority="high"></div>
+</div>
+</div>
+<section class="story-section" id="my-story" aria-labelledby="my-title" tabindex="-1">
+<h2 id="my-title">My Story</h2>
+<article class="letter" aria-label="A letter about my college fund">
+<img class="hello" src="dear.svg" alt="Dear internet," width="320" height="54">
+<p>I’ve wanted to study medicine for as long as I can remember. I used to wonder where I’d go to college. Now I wonder if I’ll get to go at all.</p>
+<p>My dad shattered his leg in an accident at work. It was so badly broken that he’ll never be able to walk on it again. He can’t work anymore, and we didn’t have insurance.</p>
+<p>Now it’s just my mom and me working to pay the bills. We’ve had to cut back on a lot just to get by. It’s hard to ask her for college money when I know how much we need it at home.</p>
+<p>I want to keep helping my mom. I still want to study medicine. I hope I can do both.</p>
+<p>If you have a dollar to spare, it’ll go toward my college fund. If you can’t give, sharing my story would mean a lot to me too.</p>
+<img class="thanks" src="thanks.svg" alt="Thanks for reading." width="320" height="44">
+</article>
+<div class="actions">
+<button class="primary" data-open="donate"><svg><use href="#heart"/></svg>Give $1</button>
+<button data-open="sharing" data-share-story><svg><use href="#share"/></svg>Share my story</button>
+</div>
+<a class="back" href="#top">Back to the top ↑</a>
+</section>
 </main>
 <dialog id="breakdown" aria-labelledby="breaktitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
@@ -60,7 +83,7 @@
 <dialog id="story" aria-labelledby="storytitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2 id="storytitle">Why one dollar?</h2>
-<p>I want to go to college, and my parents and I can’t cover the cost. I’m starting to save now. I wanted to see how far I could get by asking a lot of people for a very small amount.</p>
+<p>I want to go to college to study medicine. I can’t afford it, so I’m asking a lot of people for a small amount each.</p>
 <p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
 <p>Gifts go directly to my personal wallet for my college fund. There’s no financial return. If you’d rather help for free, sharing the page means a lot to me.</p>
 <div class="actions"><button class="primary" data-open="donate">Give $1</button><button data-open="sharing">Share</button></div>
@@ -81,9 +104,9 @@
 <dialog id="sharing" aria-labelledby="sharetitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2 id="sharetitle">Pass it on</h2>
-<p>Know someone who’d be curious about this experiment? Send them the link.</p>
+<p>If you know someone who might want to help me get to college, you can send them this link.</p>
 <code id="url"></code>
 <div class="actions"><button id="copylink" class="primary">Copy link</button><button id="native" hidden>Share…</button></div>
-<p style="text-align:center;margin-bottom:0"><a style="color:inherit;font-weight:700" href="story.png" download="The-dollar-experiment.png">Download the story graphic</a></p>
+<p style="text-align:center;margin-bottom:0"><a style="color:inherit;font-weight:700" id="sharecard" href="story.png" download="The-dollar-experiment.png">Download the story graphic</a></p>
 </dialog>
 </body></html>

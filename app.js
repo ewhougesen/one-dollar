@@ -22,6 +22,13 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   document.querySelector('dialog[open]')?.close()
   byId('copylink').textContent='Copy link'
   select(document.querySelector('[aria-pressed=true]').dataset.coin)
+  if(b.dataset.open==='sharing'){
+    const storyLink=b.hasAttribute('data-share-story')||(b.closest('dialog')&&location.hash==='#my-story')
+    byId('url').textContent=storyLink?url+'#my-story':url
+    byId('sharecard').href=storyLink?'my-story.png':'story.png'
+    byId('sharecard').download=storyLink?'My-Story.png':'The-dollar-experiment.png'
+    byId('sharecard').textContent=storyLink?'Download the letter':'Download the story graphic'
+  }
   byId(b.dataset.open).showModal()
 })
 document.querySelectorAll('dialog').forEach(d=>{
@@ -46,7 +53,7 @@ byId('copylink').onclick=e=>copy('url',e.currentTarget)
 if(navigator.share){
   byId('native').hidden=false
   byId('native').onclick=async()=>{
-    try{await navigator.share({title:'The $1 Experiment',text:'Can 100,000 strangers help one person go to college?',url})}
+    try{await navigator.share({title:'The $1 Experiment',text:'Can 100,000 strangers help one person go to college?',url:byId('url').textContent})}
     catch(e){if(e.name!=='AbortError')byId('native').hidden=true}
   }
 }
