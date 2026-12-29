@@ -19,9 +19,9 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script defer src="qrcode.js"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -39,7 +39,7 @@
 <div class="intro">
 <h1>Can <span>100,000<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20Q89 -9 295 11Q300 12 293 17Q108 9 9 24Q1 24 4 20Z" fill="#ff7251"/></svg></span> strangers<br> change one person’s life?</h1>
 <p>I’ve always wanted to study medicine. My family can’t afford college, so I wrote a letter to ask for a little help getting there.</p>
-<section class="fund" aria-label="Direct wallet gifts toward my college fund">
+<section class="fund" aria-label="Confirmed donations toward my college fund">
 <div class="fundrow">
 <span><strong id="amount">—</strong> of $100,000</span>
 <button type="button" class="details" data-open="breakdown" aria-label="View donation breakdown"><span id="gifts">Checking totals</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
@@ -93,7 +93,7 @@
 <button class="way" data-open="donate" aria-haspopup="dialog" aria-describedby="wallet-terms">
 <svg aria-hidden="true"><use href="#wallet"/></svg><span>Give with crypto</span><span class="price">$1–$10</span><svg aria-hidden="true"><use href="#arrow"/></svg>
 </button>
-<p id="wallet-terms">Send BTC, ETH or SOL. Only direct wallet gifts show up in the total here. Adding your name to the wall is optional.</p>
+<p id="wallet-terms">Send BTC, ETH or SOL. Both checkout and direct wallet gifts count toward my goal. Only direct wallet gifts can include a name on the wall.</p>
 </div>
 <button class="link share-letter" data-open="sharing" data-share-story><svg aria-hidden="true"><use href="#share"/></svg>Share my story</button>
 <p id="card-provider">If you came here to give $1, please don’t feel like you have to give $10. Sharing my letter would mean a lot to me too.</p>
@@ -114,14 +114,15 @@
 </main>
 <dialog id="breakdown" aria-labelledby="breaktitle">
 <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
-<h2 id="breaktitle">Wallet gifts</h2>
+<h2 id="breaktitle">Donations</h2>
 <table>
-<thead><tr><th>Currency</th><th>Donations</th><th>Est. USD</th></tr></thead>
+<thead><tr><th scope="col">Source</th><th scope="col">Gifts</th><th scope="col">Est. USD</th></tr></thead>
 <tbody id="currencies"></tbody>
 </table>
 <small id="fresh">Checking totals…</small>
-<p>This total tracks direct wallet transfers. Card gifts are separate. We count each confirmed transfer once. The same person can give more than once.</p>
-<p>The dollar total uses prices when transfers are first counted. Tokens and internal Ethereum transfers aren’t included.</p>
+<p>Checkout includes card gifts and other donations confirmed by CryptoPayr. Checkout names and messages stay private.</p>
+<p>We check about once an hour. Each gift counts, even if you’ve given before.</p>
+<small>Wallet gifts use their dollar value when first counted. Tokens and internal Ethereum transfers aren’t included.</small>
 <a class="story-jump primary wide" href="#give">Ways to give</a>
 </dialog>
 <dialog id="story" aria-labelledby="storytitle">
@@ -129,7 +130,7 @@
 <h2 id="storytitle">Why one dollar?</h2>
 <p>I want to go to college to study medicine. I can’t afford it, so I’m asking a lot of people for a small amount each.</p>
 <p>The goal is 100,000 people giving $1 each. That’s $100,000 before fees or changes in crypto prices.</p>
-<p>You can give $1 directly from a crypto wallet. Only direct wallet gifts appear in the total and on the thank-you wall.</p>
+<p>You can give $1 directly from a crypto wallet. Confirmed checkout and wallet gifts both count toward the goal. The thank-you wall is optional for direct wallet gifts.</p>
 <p>I can’t take cards myself, so my mom set up CryptoPayr. Cards start at $10 USD plus a fee, depending on your country. The provider converts your gift to crypto.</p>
 <p>If you can’t give, sharing my letter means a lot to me too.</p>
 <div class="actions"><a class="story-jump primary" href="#give">Ways to give</a><button data-open="sharing">Share</button></div>

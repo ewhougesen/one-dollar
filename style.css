@@ -74,7 +74,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;marg
 th,td{text-align:right;border-bottom:1px solid #d6d1c5;padding:.62rem 0}
 th{font-size:.875rem}
 th:first-child,td:first-child{text-align:left}
-#fresh{color:#5d584e;margin:10px 0}
+#fresh{color:#5d584e;margin:10px 0;white-space:pre-line}
 @media(min-width:721px){
  .intro{padding-top:clamp(31px,4.7vh,75px)}
  h1{font-size:clamp(2.5rem,min(7.7vw,10.7vh),9.2rem)}

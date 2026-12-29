@@ -246,59 +246,88 @@ if(navigator.share){
   }
 }
 
-// The snapshot contains aggregate counts, values, checkpoints and opted-in name IDs.
-const summaryURL='https://raw.githubusercontent.com/ewhougesen/one-dollar/totals/progress.json'
+// Two independent snapshots. Only direct transfers carry public name codes.
+const totalsRoot='https://raw.githubusercontent.com/ewhougesen/one-dollar/totals/'
 const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const number=new Intl.NumberFormat('en-US')
 const money=n=>n===0?'$0':n<0.005?'<$0.01':currency.format(n)
-let lastCheck=0
-function showTotals(snapshot){
-  const codes=['btc','eth','sol']
-  const rows=codes.map(c=>snapshot[c])
-  if(!rows.every(r=>Number.isSafeInteger(r.count)&&r.count>=0&&Number.isFinite(+r.usd)&&+r.usd>=0&&Number.isSafeInteger(r.checked)))throw Error('Missing data')
-  const oldest=Math.min(...rows.map(r=>r.checked))
-  if(oldest<lastCheck)return
-  lastCheck=oldest
-  wallRows=rows
-  renderWall()
-  const raised=rows.reduce((n,r)=>n+Number(r.usd),0)
-  const count=rows.reduce((n,r)=>n+r.count,0)
-  const checked=new Date(oldest*1000).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
-  byId('amount').textContent=money(raised)
-  byId('gifts').textContent=number.format(count)+(count===1?' wallet gift':' wallet gifts')
+const checkedTime=t=>new Date(t*1000).toLocaleString('en-US',{
+  month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'
+})
+const walletCodes=['btc','eth','sol']
+let latestCheckout=null,refreshing=false
+
+function validTotal(row){
+  return row && Number.isSafeInteger(row.count) && row.count>=0 &&
+    typeof row.usd==='string' && /^\d{1,12}(?:\.\d{1,8})?$/.test(row.usd) &&
+    Number.isSafeInteger(row.checked) && row.checked>0 && row.checked<=Date.now()/1000+3600
+}
+async function readSummary(file){
+  const response=await fetch(totalsRoot+file,{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  if(!response.ok)throw Error('Summary unavailable')
+  return response.json()
+}
+function renderTotals(walletOK,checkoutOK){
+  const walletTime=wallRows && Math.min(...wallRows.map(r=>r.checked))
+  const checkoutTime=latestCheckout?.checked
+  const rows=[latestCheckout,...(wallRows||[null,null,null])]
+  const labels=['Checkout',...walletCodes.map(c=>c.toUpperCase())]
+  const available=rows.filter(Boolean)
+  const raised=available.reduce((n,r)=>n+Number(r.usd),0)
+  const count=available.reduce((n,r)=>n+r.count,0)
+  const status=[]
+  const times=[]
+  for(const [name,time,ok] of [['Checkout',checkoutTime,checkoutOK],['Wallets',walletTime,walletOK]]){
+    times.push(time?name+' checked '+checkedTime(time):name+' unavailable')
+    if(!time)status.push(name+' unavailable')
+    else if(!ok||Date.now()/1000-time>=3*3600)status.push(name+' last checked '+checkedTime(time))
+  }
+  byId('fresh').textContent=times.join('\n')
+  byId('delayed').textContent=status.join(' · ')
+  byId('delayed').hidden=!status.length
+  if(!wallRows)byId('wall-status').textContent='Supporter names are temporarily unavailable.'
+  const isPartial=!latestCheckout||!wallRows
+  const prefix=isPartial?(latestCheckout?'Checkout only':'Wallets only'):''
+  const display=available.length?money(raised):'—'
+  byId('amount').textContent=display
+  byId('gifts').textContent=!available.length?'View details':
+    number.format(count)+(count===1?' gift':' gifts')+(isPartial?' · '+prefix:'')
   byId('gifts').parentElement.setAttribute('aria-label',byId('gifts').textContent+'. View donation breakdown')
-  byId('meter').value=Math.min(100000,raised)
-  byId('meter').setAttribute('aria-valuetext',money(raised)+' of $100,000')
+  if(available.length)byId('meter').value=Math.min(100000,raised)
+  else byId('meter').removeAttribute('value')
+  byId('meter').setAttribute('aria-valuetext',available.length?
+    display+' of $100,000'+(prefix?' · '+prefix:''):'Totals temporarily unavailable')
   byId('currencies').replaceChildren(...rows.map((r,i)=>{
     const row=document.createElement('tr')
-    for(const text of [codes[i].toUpperCase(),number.format(r.count),money(+r.usd)]){
+    for(const text of [labels[i],r?number.format(r.count):'—',r?money(+r.usd):'—']){
       const cell=document.createElement('td')
       cell.textContent=text
       row.append(cell)
     }
     return row
   }))
-  byId('fresh').textContent='Checked through '+checked+' · Scheduled hourly'
-  byId('delayed').textContent='Last checked '+checked
-  byId('delayed').hidden=(Date.now()/1000-oldest)<3*3600
 }
 async function refreshTotals(){
-  if(document.hidden)return
-  for(const path of [summaryURL,'progress.json']){
-    try{
-      const response=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(8000)})
-      if(!response.ok)continue
-      showTotals(await response.json())
-      if(path!==summaryURL)byId('delayed').hidden=false
-      return
-    }catch{}
-  }
-  byId('delayed').hidden=false
-  if(!lastCheck){
-    byId('wall-status').textContent='Supporter names are temporarily unavailable.'
-    byId('gifts').textContent='View details'
-    byId('fresh').textContent=byId('delayed').textContent='Totals temporarily unavailable'
-  }
+  if(document.hidden||refreshing)return
+  refreshing=true
+  try{
+    const [wallet,checkout]=await Promise.all([
+      readSummary('progress.json').catch(()=>null),
+      readSummary('checkout.json').catch(()=>null)
+    ])
+    const next=walletCodes.map(c=>wallet?.[c])
+    const walletOK=next.every((r,i)=>validTotal(r)&&(!wallRows||r.checked>=wallRows[i].checked))
+    if(walletOK){
+      wallRows=next
+      renderWall()
+    }
+    const checkoutOK=validTotal(checkout)&&/^\d+\.\d{2}$/.test(checkout.usd)&&
+      ((checkout.count===0)===(Number(checkout.usd)===0))&&
+      (!latestCheckout||checkout.checked>=latestCheckout.checked)
+    // Replace the previous cumulative figure. A failed refresh never clears it.
+    if(checkoutOK)latestCheckout=checkout
+    renderTotals(walletOK,checkoutOK)
+  }finally{refreshing=false}
 }
 refreshTotals()
 setInterval(refreshTotals,300000)
