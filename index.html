@@ -19,9 +19,10 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="qrcode.js"></script>
 <script defer src="app.js?v=8"></script>
+<script defer src="visits.js?v=1"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -47,7 +48,7 @@
 <progress id="meter" aria-label="Raised toward $100,000" max="100000"></progress>
 <span id="delayed" role="status" hidden></span>
 </section>
-<div class="actions"><a class="story-jump primary" href="#give"><svg aria-hidden="true"><use href="#card"/></svg>Donate</a>
+<div class="actions"><a class="story-jump primary" href="#give" data-count="donate"><svg aria-hidden="true"><use href="#card"/></svg>Donate</a>
 <a class="story-jump" href="#my-story">My story<svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a></div>
 <div class="more-links"><button class="link how" data-open="story">How it works</button><span aria-hidden="true">·</span><a class="how" href="#supporters">Thank-you wall</a></div>
 </div>
@@ -86,11 +87,11 @@
 <h2 id="give-title">My college fund</h2>
 <div class="ways">
 <p id="card-intro">I can’t take card payments myself, so my mom set up CryptoPayr. It converts your gift to crypto for us. You don’t need to own any.</p>
-<a class="way" id="by-card" href="https://cryptopayr.com/donate/dear-internet/10/USD" rel="noreferrer" aria-describedby="card-intro card-terms">
+<a class="way" id="by-card" data-count="card" href="https://cryptopayr.com/donate/dear-internet/10/USD" rel="noreferrer" aria-describedby="card-intro card-terms">
 <svg aria-hidden="true"><use href="#card"/></svg><span>Card checkout<small>Apple Pay · Google Pay</small></span><span class="price">$10 + fee</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg>
 </a>
 <p id="card-terms">Tap <strong>Card &amp; more</strong> on the next screen, then choose a card or mobile wallet. Options vary by device and country. The provider may ask for ID.</p>
-<a class="other-card-amount" href="https://cryptopayr.com/donate/dear-internet" rel="noreferrer">Other card amounts from $10</a>
+<a class="other-card-amount" data-count="custom" href="https://cryptopayr.com/donate/dear-internet" rel="noreferrer">Other card amounts from $10</a>
 <button class="way" data-open="donate" aria-haspopup="dialog" aria-describedby="wallet-terms">
 <svg aria-hidden="true"><use href="#wallet"/></svg><span>Give with crypto</span><span class="price">$1–$10</span><svg aria-hidden="true"><use href="#arrow"/></svg>
 </button>
@@ -111,6 +112,9 @@
 <p class="wall-note">Each name appears once after confirmation. Names entered at card checkout stay off this wall. Please don’t send again if your name is missing.</p>
 <button class="primary" data-open="donate" data-name-first>Give with a name</button>
 <div><a class="back" href="#top">Back to the top ↑</a></div>
+<details class="privacy"><summary>About visit counts</summary>
+<p>This page counts visits, views of the payment options, and clicks on Donate and the two card links. It sends event names to a counter hosted on ChatGPT Sites. The report stores daily totals, without names, wallet details or payment amounts.</p>
+<p>This tab remembers which actions it has counted for 30 minutes after your last activity. We skip counting when your browser sends Do Not Track or Global Privacy Control. <a href="?preview=1#my-story" rel="noreferrer">View without counting</a>.</p></details>
 </section>
 </main>
 <dialog id="breakdown" aria-labelledby="breaktitle">

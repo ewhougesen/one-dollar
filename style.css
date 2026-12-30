@@ -234,3 +234,7 @@ input:focus-visible,video:focus-visible{outline:3px solid #5542d8;outline-offset
  #tag{font-size:.9rem}
  .more-links{gap:.18rem}
 }
+
+.privacy{max-width:38rem;margin:.5rem auto 0;color:#504c44}
+.privacy summary{display:list-item;cursor:pointer;font-size:.92rem;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em}
+.privacy p{text-align:left;font-size:1rem}
