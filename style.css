@@ -238,3 +238,9 @@ input:focus-visible,video:focus-visible{outline:3px solid #5542d8;outline-offset
 .privacy{max-width:38rem;margin:.5rem auto 0;color:#504c44}
 .privacy summary{display:list-item;cursor:pointer;font-size:.92rem;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em}
 .privacy p{text-align:left;font-size:1rem}
+#short-choice,#short-thanks:not(:empty){margin:-.45rem auto 1.6rem;font-size:1rem;line-height:1.4}
+#short-choice .optional{font-size:.875rem;color:#615440}
+#short-choice .answers{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:.62rem}
+#short-choice button{min-height:42px;padding:.5rem .9rem;font-size:.95rem;font-weight:600;background:#fff9eb;border:1px solid #9c8053;box-shadow:none;transform:none}
+#short-choice button:hover,#short-choice button:focus-visible{background:#ffdf80;border-color:var(--ink)}
+@media(max-width:440px){#short-choice button{padding:.5rem .65rem;font-size:.89rem}#short-choice:not([data-single]) button{width:calc(50% - .3rem);justify-content:center}}

@@ -1,5 +1,5 @@
-// The visitor report only receives event labels. No IDs, page contents, amounts,
-// query strings, referral data, wallet data or payment results are sent.
+// Only fixed event and video labels leave the page. Never send a URL, query
+// string, personal identifier, wallet, amount, or payment result.
 ;(() => {
   'use strict'
   const source = 'https://ewhougesen.github.io'
@@ -16,9 +16,51 @@
   let current = null
   let inView = false
   let lastActive = 0
-  // Only booleans and local timing data are kept in this tab. The memory
-  // fallback lets the site work when a browser blocks session storage.
-  try { current = JSON.parse(sessionStorage.getItem(key)) } catch {}
+  const films = new Map([
+    ['story',   ['ohCkGZ3Ez7M', 0]],
+    ['seats',   ['HResv7PzzyM', Date.parse('2026-12-30T18:00:00Z')]],
+    ['letters', ['jIcbCyhuFSE', Date.parse('2026-12-31T18:00:00Z')]],
+    ['dot',     ['d42FiEwYS1w', Date.parse('2027-01-01T18:00:00Z')]]
+  ])
+  const picker = document.querySelector('#short-choice')
+  const thanks = document.querySelector('#short-thanks')
+  function sourceOfVisit() {
+    const tag = new URLSearchParams(location.search).get('short')
+    if (films.has(tag)) return ['tag',tag]
+    if (document.referrer) try {
+      const url = new URL(document.referrer)
+      const host = url.hostname
+      let id
+      if (host === 'youtu.be') id = url.pathname.match(/^\/([\w-]{11})\/?$/)?.[1]
+      if (['www.youtube.com','youtube.com','m.youtube.com'].includes(host)) {
+        id = url.pathname === '/watch' ? url.searchParams.get('v') :
+          url.pathname.match(/^\/shorts\/([\w-]{11})\/?$/)?.[1]
+      }
+      for (const [name,[known]] of films) if (known === id) return ['ref',name]
+    } catch {}
+    return ['','']
+  }
+  function updateChoice(now) {
+    if (!picker) return
+    picker.hidden = !!(current.film || current.dismissed)
+    if (picker.hidden) return
+    let active = 0
+    for (const button of picker.querySelectorAll('button[data-film]')) {
+      const name = button.dataset.film
+      if (!films.has(name)) continue
+      button.hidden = now < films.get(name)[1]
+      if (!button.hidden) active++
+    }
+    picker.toggleAttribute('data-single',active === 1)
+  }
+  // Reload per-tab state after history navigation, including a cached page.
+  function restore() {
+    try {
+      const state = JSON.parse(sessionStorage.getItem(key))
+      if (state && (!current || state.time >= current.time)) current = state
+    } catch {}
+  }
+  restore()
   function send(name) {
     try {
       fetch(sink + name, {
@@ -27,15 +69,29 @@
       }).catch(() => {})
     } catch {}
   }
-  function record(event) {
+  function record(event,answer) {
     if (document.prerendering || (document.hidden && !event)) return
     const now = Date.now()
     const day = calendar.format(new Date(now))
     if (!current || current.day !== day || !Number.isFinite(current.time) ||
         current.time > now || now-current.time >= inactive) {
-      current = { day, time:now, donate:false, options:false, card:false }
-      send('visit')
+      const [signal,film] = sourceOfVisit()
+      current = { day, time:now, donate:false, options:false, card:false, film }
+      if (thanks) thanks.textContent = ''
+      send(film ? 'visit/'+signal+'/'+film : 'visit')
     }
+    if (answer && !current.film && !current.dismissed) {
+      if (films.has(answer) && now >= films.get(answer)[1]) {
+        current.film = answer
+        const earlier = (current.donate ? 1 : 0) + (current.card ? 2 : 0)
+        send('answer/'+answer+'/'+earlier)
+        if (thanks) thanks.textContent = 'Thanks for letting me know!'
+      } else if (answer === 'other') {
+        current.dismissed = true
+        if (thanks) thanks.textContent = 'Thanks for stopping by!'
+      }
+    }
+    updateChoice(now)
     const card = event === 'card' || event === 'custom'
     if ((inView || card) && !current.options) {
       current.options = true
@@ -43,7 +99,8 @@
     }
     if (card || event === 'donate') {
       const field = card ? 'card' : 'donate'
-      send(current[field] ? 'again-' + event : event)
+      const suffix = films.has(current.film) ? '/' + current.film : ''
+      send(current[field] ? 'again-' + event : event + suffix)
       current[field] = true
     }
     lastActive = current.time = now
@@ -52,6 +109,8 @@
   function activate(e) {
     if (e.isTrusted === false || e.defaultPrevented ||
         (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0)) return
+    const answer = e.type === 'click' && e.target?.closest?.('#short-choice button[data-film]')
+    if (answer && !answer.hidden) return record(null,answer.dataset.film)
     const a = e.target?.closest?.('a[data-count]')
     if (a) record(a.dataset.count)
   }
@@ -61,7 +120,7 @@
   document.addEventListener('auxclick',activate)
   document.addEventListener('visibilitychange',seen)
   document.addEventListener('prerenderingchange',seen)
-  window.addEventListener('pageshow',seen)
+  window.addEventListener('pageshow',()=>{restore();seen()})
   for(const name of ['scroll','keydown','pointerdown'])
     window.addEventListener(name,activity,{passive:true})
   const options = document.querySelector('#give .ways')

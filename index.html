@@ -19,10 +19,10 @@
 <meta name="theme-color" content="#fffaf0">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="coin.svg">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="qrcode.js"></script>
 <script defer src="app.js?v=8"></script>
-<script defer src="visits.js?v=1"></script>
+<script defer src="visits.js?v=2"></script>
 </head>
 <body>
 <svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
@@ -57,6 +57,18 @@
 </div>
 <section class="story-section" id="my-story" aria-labelledby="my-title" tabindex="-1">
 <h2 id="my-title">My Story</h2>
+<div id="short-choice" role="group" aria-labelledby="short-question" hidden>
+<span id="short-question">Which Short brought you here?</span>
+<span class="optional">(optional)</span>
+<div class="answers">
+<button type="button" data-film="story" hidden>The college letter</button>
+<button type="button" data-film="seats" hidden>Two seats</button>
+<button type="button" data-film="letters" hidden>Crossing out “ed”</button>
+<button type="button" data-film="dot" hidden>The red dot</button>
+<button type="button" data-film="other">Something else</button>
+</div>
+</div>
+<div id="short-thanks" role="status"></div>
 <div class="story-layout">
 <figure class="notebook">
 <div class="screen">
@@ -113,7 +125,7 @@
 <button class="primary" data-open="donate" data-name-first>Give with a name</button>
 <div><a class="back" href="#top">Back to the top ↑</a></div>
 <details class="privacy"><summary>About visit counts</summary>
-<p>This page counts visits, views of the payment options, and clicks on Donate and the two card links. It sends event names to a counter hosted on ChatGPT Sites. The report stores daily totals, without names, wallet details or payment amounts.</p>
+<p>This page counts visits, views of the payment options, and clicks on Donate and the two card links. Your browser can match a Short from a tagged link, a referring YouTube address or your optional answer. It sends event and video labels to a counter hosted on ChatGPT Sites. The report stores daily totals without full URLs, names, wallet details or payment amounts.</p>
 <p>This tab remembers which actions it has counted for 30 minutes after your last activity. We skip counting when your browser sends Do Not Track or Global Privacy Control. <a href="?preview=1#my-story" rel="noreferrer">View without counting</a>.</p></details>
 </section>
 </main>
