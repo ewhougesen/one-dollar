@@ -163,6 +163,8 @@ th:first-child,td:first-child{text-align:left}
 button.way:hover{background:#edf4fb;box-shadow:none;transform:none}
 .ways p{margin:.65rem .15rem 1.12rem;font-size:.95rem;line-height:1.5;color:#404854;text-wrap:pretty}
 .ways p:last-child{margin-bottom:0}
+#card-terms{margin-bottom:0}
+.other-card-amount{display:inline-flex;align-items:center;min-height:44px;margin:0 .15rem .65rem;color:#305786;font-size:.91rem;font-weight:650;text-underline-offset:.18em}
 .share-letter{grid-area:share;display:inline-flex;justify-self:start;align-items:center;min-height:44px;margin:1.15rem 0 -.5rem;text-underline-offset:.2em;font-size:1rem}
 .share-letter svg{width:1.05em;height:1.05em}
 #card-provider{grid-area:provider;margin:1.45rem 0 -.5rem;padding-top:1rem;border-top:1px solid #dfe5ec;color:#545c68;font-size:.885rem;text-wrap:pretty}
