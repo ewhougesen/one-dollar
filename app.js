@@ -209,7 +209,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   if(b.dataset.open==='sharing'){
     const storyLink=b.hasAttribute('data-share-story')||(b.closest('dialog')&&location.hash==='#my-story')
     byId('url').textContent=storyLink?url+'#my-story':url
-    byId('sharecard').href=storyLink?'my-story.png':'story.png?v=2'
+    byId('sharecard').href=storyLink?'my-story.png':'story.png?v=3'
     byId('sharecard').download=storyLink?'My-Story.png':'The-dollar-experiment.png'
     byId('sharecard').textContent=storyLink?'Download the letter':'Download the story graphic'
   }
