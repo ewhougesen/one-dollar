@@ -158,6 +158,7 @@ th:first-child,td:first-child{text-align:left}
 .way .external{transform:rotate(-45deg)}
 .way .price{margin-left:auto;font-size:.92em;font-weight:600;white-space:nowrap}
 #by-card{background:#305786;color:#fff}
+#by-card small{margin:.12rem 0 0;font-size:.81rem;font-weight:500;line-height:1.35;letter-spacing:0;text-wrap:balance}
 #by-card:hover{background:#213e68}
 button.way:hover{background:#edf4fb;box-shadow:none;transform:none}
 .ways p{margin:.65rem .15rem 1.12rem;font-size:.95rem;line-height:1.5;color:#404854;text-wrap:pretty}
@@ -175,14 +176,21 @@ button.way:hover{background:#edf4fb;box-shadow:none;transform:none}
   #card-provider{margin:1rem 0 0;padding-top:.85rem}
   .share-letter{margin-top:.75rem}
 }
-@media(max-width:420px){#by-card .price{font-size:.82rem}}
+@media(max-width:420px){
+  #by-card .price{font-size:.82rem}
+  #by-card svg:first-child{display:none}
+}
 @media(max-width:370px){
   .way{padding:.65rem .6rem;gap:.4em;font-size:.97rem}
   .way svg:first-child{display:none}
+  #by-card small{font-size:.78rem}
   #give-title{font-size:1.55rem}
   dialog .actions a{padding:.68rem}
 }
-@media(max-width:345px){#givetitle{font-size:1.6rem}}
+@media(max-width:345px){
+  #givetitle{font-size:1.6rem}
+  #by-card .external{display:none}
+}
 /* Donors can explicitly opt in to a public display name. */
 .supporters{padding:clamp(42px,8vh,90px) 5vw 25px;border-top:2px solid;text-align:center;outline:none}
 .supporters h2{margin:0;font-size:clamp(2.4rem,4.2vw,3.8rem)}
