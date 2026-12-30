@@ -19,8 +19,8 @@
   const films = new Map([
     ['story',   ['ohCkGZ3Ez7M', 0]],
     ['seats',   ['HResv7PzzyM', Date.parse('2026-12-30T18:00:00Z')]],
-    ['letters', ['jIcbCyhuFSE', Date.parse('2026-12-31T18:00:00Z')]],
-    ['dot',     ['d42FiEwYS1w', Date.parse('2027-01-01T18:00:00Z')]]
+    ['dot',     ['fpfgqsN04Oo', Date.parse('2026-12-31T18:00:00Z')]],
+    ['letters', ['jIcbCyhuFSE', Date.parse('2027-01-01T18:00:00Z')]]
   ])
   const picker = document.querySelector('#short-choice')
   const thanks = document.querySelector('#short-thanks')
