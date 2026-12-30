@@ -209,7 +209,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
   if(b.dataset.open==='sharing'){
     const storyLink=b.hasAttribute('data-share-story')||(b.closest('dialog')&&location.hash==='#my-story')
     byId('url').textContent=storyLink?url+'#my-story':url
-    byId('sharecard').href=storyLink?'my-story.png':'story.png'
+    byId('sharecard').href=storyLink?'my-story.png':'story.png?v=2'
     byId('sharecard').download=storyLink?'My-Story.png':'The-dollar-experiment.png'
     byId('sharecard').textContent=storyLink?'Download the letter':'Download the story graphic'
   }
@@ -241,7 +241,7 @@ byId('copylink').onclick=e=>copy('url',e.currentTarget)
 if(navigator.share){
   byId('native').hidden=false
   byId('native').onclick=async()=>{
-    try{await navigator.share({title:'Dear Internet · My college fund',text:'Can 100,000 strangers help one person go to college?',url:byId('url').textContent})}
+    try{await navigator.share({title:document.title,text:document.querySelector('meta[property="og:title"]').content,url:byId('url').textContent})}
     catch(e){if(e.name!=='AbortError')byId('native').hidden=true}
   }
 }
@@ -293,10 +293,11 @@ function renderTotals(walletOK,checkoutOK){
   byId('gifts').textContent=!available.length?'View details':
     number.format(count)+(count===1?' gift':' gifts')+(isPartial?' · '+prefix:'')
   byId('gifts').parentElement.setAttribute('aria-label',byId('gifts').textContent+'. View donation breakdown')
-  if(available.length)byId('meter').value=Math.min(100000,raised)
-  else byId('meter').removeAttribute('value')
-  byId('meter').setAttribute('aria-valuetext',available.length?
-    display+' of $100,000'+(prefix?' · '+prefix:''):'Totals temporarily unavailable')
+  const meter=byId('meter')
+  if(available.length)meter.value=Math.min(meter.max,raised)
+  else meter.removeAttribute('value')
+  meter.setAttribute('aria-valuetext',available.length?
+    display+' of $'+number.format(meter.max)+(prefix?' · '+prefix:''):'Totals temporarily unavailable')
   byId('currencies').replaceChildren(...rows.map((r,i)=>{
     const row=document.createElement('tr')
     for(const text of [labels[i],r?number.format(r.count):'—',r?money(+r.usd):'—']){
